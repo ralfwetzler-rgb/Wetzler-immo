@@ -329,6 +329,9 @@ html.lb-open { overflow: hidden; }
 .offer .figures dd { margin: 0; font-weight: 500; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
 .offer .figures .price { grid-column: 1 / -1; }
 .offer .figures .price dd { font-size: 1.6rem; font-weight: 400; letter-spacing: -.01em; color: var(--link); }
+.offer .figures .target { grid-column: 1 / -1; }
+.offer .figures .target dt span::before { content: "· "; }
+.offer .figures .target dd { color: var(--link); }
 .offer .energy { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
 @media (min-width: 720px) { .offer .energy { min-height: 6em; } }
 .offer .btn { justify-content: center; flex-wrap: wrap; text-align: center; }
@@ -364,21 +367,20 @@ html.lb-open { overflow: hidden; }
 .ov tr.sub th { font-size: 12.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); background: var(--paper-2); }
 .ov tbody tr:last-child td { border-bottom: 0; }
 .sale .ov-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); max-width: 80ch; }
-@media (min-width: 721px) { .ov th, .ov td { padding: 8px 14px; } .ov .ort { display: inline; margin-left: 8px; white-space: nowrap; } .ov td.we { white-space: normal; width: 9.5em; } .ov td.we small { display: block; margin-left: 0; line-height: 1.35; } }
+@media (min-width: 721px) { .ov th, .ov td { padding: 8px 11px; } .ov thead th { vertical-align: bottom; } .ov .ort { display: inline; margin-left: 8px; white-space: nowrap; } .ov td.we { white-space: normal; width: 9.5em; } .ov td.we small { display: block; margin-left: 0; line-height: 1.35; } }
 @media (max-width: 720px) {
   .ov-scroll { overflow: visible; }
   .ov, .ov tbody { display: block; }
   .ov thead { display: none; }
-  .ov tr { display: grid; grid-template-columns: 2em 1fr 1fr 4.6em; column-gap: 8px; row-gap: 2px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .ov tr { display: grid; grid-template-columns: 2em 1fr 1fr; column-gap: 8px; row-gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
   .ov tbody tr:last-child { border-bottom: 0; }
   .ov td { display: block; padding: 0; border: 0; }
-  .ov td.nr { grid-row: 1 / span 3; width: auto; padding-top: 1px; }
+  .ov td.nr { grid-row: 1 / span 4; width: auto; padding-top: 1px; }
   .ov td:nth-child(2) { grid-column: 2 / -1; margin-bottom: 2px; }
   .ov td.we { grid-column: 2 / -1; margin-bottom: 4px; font-size: 13px; white-space: normal; }
   .ov td.we::before { display: inline !important; margin-right: 6px; }
   .ov td.we small { margin-left: 2px; }
   .ov td.n { text-align: left; }
-  .ov td.n:last-child { text-align: right; }
   .ov td[data-l]::before { content: attr(data-l); display: block; font-size: 11.5px; font-weight: 400; letter-spacing: .04em; color: var(--ink-soft); }
   .ov td.n:empty { display: none; }
   .ov tr.sub { display: block; padding: 0; }
@@ -473,36 +475,36 @@ html.lb-open { overflow: hidden; }
         <h2>Übersicht</h2>
         <div class="ov-scroll">
           <table class="ov">
-            <thead><tr><th>Nr.</th><th>Objekt</th><th class="we">Wohnungen</th><th class="n">Kaufpreis</th><th class="n">Nettokaltmiete p.&nbsp;a.</th><th class="n">Bruttorendite</th></tr></thead>
+            <thead><tr><th>Nr.</th><th>Objekt</th><th class="we">Wohnungen</th><th class="n">Kaufpreis</th><th class="n">Nettokaltmiete<br>p.&nbsp;a.</th><th class="n">Bruttorendite<br>heute</th><th class="n">Zielrendite<br>2029</th></tr></thead>
             <tbody>
-              <tr><td class="nr">1</td><td><a href="#objekt-1">Alleestraße 21 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">5 <small>+ Apotheke</small></td><td class="n" data-l="Kaufpreis">1.500.000 €</td><td class="n" data-l="Miete p. a.">62.100 €</td><td class="n" data-l="Rendite">4,14 %</td></tr>
-              <tr><td class="nr">2</td><td><a href="#objekt-2">Alte Schloßstraße 7 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">2 <small>+ 2 Gewerbe, DG im Ausbau</small></td><td class="n" data-l="Kaufpreis">795.000 €</td><td class="n" data-l="Miete p. a.">30.804 €</td><td class="n" data-l="Rendite">3,87 %</td></tr>
-              <tr><td class="nr">3</td><td><a href="#objekt-3">Am Alten Rathaus 10 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">2 <small>+ 2 Gewerbe</small></td><td class="n" data-l="Kaufpreis">675.000 €</td><td class="n" data-l="Miete p. a.">27.000 €</td><td class="n" data-l="Rendite">4,00 %</td></tr>
-              <tr><td class="nr">4</td><td><a href="#objekt-4">Am Kirchberg 2 · Aubachstraße 3 + 3a <span class="ort">Neuwied-Niederbieber</span></a></td><td class="we" data-l="Wohnungen">10</td><td class="n" data-l="Kaufpreis">1.550.000 €</td><td class="n" data-l="Miete p. a.">71.860 €</td><td class="n" data-l="Rendite">4,64 %</td></tr>
-              <tr><td class="nr">5</td><td><a href="#objekt-5">Am Schlossgarten 2 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">12</td><td class="n" data-l="Kaufpreis">1.230.000 €</td><td class="n" data-l="Miete p. a.">53.436 €</td><td class="n" data-l="Rendite">4,34 %</td></tr>
-              <tr><td class="nr">6</td><td><a href="#objekt-6">Am Wasserturm 11 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">6</td><td class="n" data-l="Kaufpreis">870.000 €</td><td class="n" data-l="Miete p. a.">38.580 €</td><td class="n" data-l="Rendite">4,43 %</td></tr>
-              <tr><td class="nr">7</td><td><a href="#objekt-7">Bachstraße 124 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">2 <small>Haus + Einliegerwhg.</small></td><td class="n" data-l="Kaufpreis">1.250.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td></tr>
-              <tr><td class="nr">8</td><td><a href="#objekt-8">Bachstraße 126 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">– <small>Büro, 2 Einheiten</small></td><td class="n" data-l="Kaufpreis">950.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td></tr>
-              <tr><td class="nr">9</td><td><a href="#objekt-9">Bachstraße 132 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">– <small>Planung ca. 5</small></td><td class="n" data-l="Kaufpreis">360.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td></tr>
-              <tr><td class="nr">10</td><td><a href="#objekt-10">Friedrich-Rech-Straße 78 <span class="ort">Neuwied-Oberbieber</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">370.000 €</td><td class="n" data-l="Miete p. a.">16.500 €</td><td class="n" data-l="Rendite">4,46 %</td></tr>
-              <tr><td class="nr">11</td><td><a href="#objekt-11">Hahnpark · Engersgaustraße 104 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">– <small>Planung 77 + Büro</small></td><td class="n" data-l="Kaufpreis">2.600.000 €</td><td class="n" data-l="Miete p. a."><span class="na">—</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td></tr>
-              <tr><td class="nr">12</td><td><a href="#objekt-12">Hilgenpfad 28 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">630.000 €</td><td class="n" data-l="Miete p. a.">26.160 €</td><td class="n" data-l="Rendite">4,15 %</td></tr>
-              <tr><td class="nr">13</td><td><a href="#objekt-13">Hilgenpfad 28a <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">700.000 €</td><td class="n" data-l="Miete p. a.">27.000 €</td><td class="n" data-l="Rendite">3,86 %</td></tr>
-              <tr><td class="nr">14</td><td><a href="#objekt-14">Rheinhöhenstraße 37a <span class="ort">Neuwied-Irlich</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">520.000 €</td><td class="n" data-l="Miete p. a.">23.100 €</td><td class="n" data-l="Rendite">4,44 %</td></tr>
-              <tr><td class="nr">15</td><td><a href="#objekt-15">Rheinstraße 11 <span class="ort">Vallendar</span></a></td><td class="we" data-l="Wohnungen">2</td><td class="n" data-l="Kaufpreis">500.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td></tr>
-              <tr><td class="nr">16</td><td><a href="#objekt-16">Rheinstraße 51 <span class="ort">Höhr-Grenzhausen</span></a></td><td class="we" data-l="Wohnungen">5 <small>+ Lager</small></td><td class="n" data-l="Kaufpreis">680.000 €</td><td class="n" data-l="Miete p. a.">29.916 €</td><td class="n" data-l="Rendite">4,40 %</td></tr>
-              <tr><td class="nr">17</td><td><a href="#objekt-17">Steinackerstraße 1 <span class="ort">Weitersburg</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">580.000 €</td><td class="n" data-l="Miete p. a.">27.900 €</td><td class="n" data-l="Rendite">4,81 %</td></tr>
-              <tr><td class="nr">18</td><td><a href="#objekt-18">Weiser Straße 3 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">510.000 €</td><td class="n" data-l="Miete p. a.">22.680 €<sup>*</sup></td><td class="n" data-l="Rendite">4,45 %</td></tr>
-              <tr><td class="nr">19</td><td><a href="#objekt-19">Weyerstraße 54a · WE 4 <span class="ort">Köln-Altstadt-Süd</span></a></td><td class="we" data-l="Wohnungen">1</td><td class="n" data-l="Kaufpreis">650.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td></tr>
-              <tr><td class="nr">20</td><td><a href="#objekt-20">Weyerstraße 54a · WE 9 <span class="ort">Köln-Altstadt-Süd</span></a></td><td class="we" data-l="Wohnungen">1</td><td class="n" data-l="Kaufpreis">470.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td></tr>
-              <tr><td class="nr">21</td><td><a href="#objekt-21">Wilhelmstraße 63 <span class="ort">Neuwied-Innenstadt</span></a></td><td class="we" data-l="Wohnungen">4</td><td class="n" data-l="Kaufpreis">810.000 €</td><td class="n" data-l="Miete p. a.">35.460 €</td><td class="n" data-l="Rendite">4,38 %</td></tr>
-              <tr class="sub"><th colspan="6">Paketangebote</th></tr>
-              <tr><td class="nr">22</td><td><a href="#objekt-22">Hilgenpfad 28 + 28a <span class="ort">Nr. 12 + 13 zusammen · Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">6</td><td class="n" data-l="Kaufpreis">1.220.000 €</td><td class="n" data-l="Miete p. a.">53.160 €</td><td class="n" data-l="Rendite">4,36 %</td></tr>
-              <tr><td class="nr">23</td><td><a href="#objekt-23">Weyerstraße 54a · WE 4 + WE 9 <span class="ort">Nr. 19 + 20 zusammen · Köln-Altstadt-Süd</span></a></td><td class="we" data-l="Wohnungen">2</td><td class="n" data-l="Kaufpreis">1.020.000 €</td><td class="n" data-l="Miete p. a.">23.400 €</td><td class="n" data-l="Rendite">2,29 %</td></tr>
+              <tr><td class="nr">1</td><td><a href="#objekt-1">Alleestraße 21 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">5 <small>+ Apotheke</small></td><td class="n" data-l="Kaufpreis">1.500.000 €</td><td class="n" data-l="Miete p. a.">62.100 €</td><td class="n" data-l="Rendite">4,14 %</td><td class="n" data-l="Ziel 2029">4,70 %</td></tr>
+              <tr><td class="nr">2</td><td><a href="#objekt-2">Alte Schloßstraße 7 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">2 <small>+ 2 Gewerbe, DG im Ausbau</small></td><td class="n" data-l="Kaufpreis">795.000 €</td><td class="n" data-l="Miete p. a.">30.804 €</td><td class="n" data-l="Rendite">3,87 %</td><td class="n" data-l="Ziel 2029">4,07 %</td></tr>
+              <tr><td class="nr">3</td><td><a href="#objekt-3">Am Alten Rathaus 10 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">2 <small>+ 2 Gewerbe</small></td><td class="n" data-l="Kaufpreis">675.000 €</td><td class="n" data-l="Miete p. a.">27.000 €</td><td class="n" data-l="Rendite">4,00 %</td><td class="n" data-l="Ziel 2029">4,21 %</td></tr>
+              <tr><td class="nr">4</td><td><a href="#objekt-4">Am Kirchberg 2 · Aubachstraße 3 + 3a <span class="ort">Neuwied-Niederbieber</span></a></td><td class="we" data-l="Wohnungen">10</td><td class="n" data-l="Kaufpreis">1.550.000 €</td><td class="n" data-l="Miete p. a.">71.860 €</td><td class="n" data-l="Rendite">4,64 %</td><td class="n" data-l="Ziel 2029">4,98 %</td></tr>
+              <tr><td class="nr">5</td><td><a href="#objekt-5">Am Schlossgarten 2 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">12</td><td class="n" data-l="Kaufpreis">1.230.000 €</td><td class="n" data-l="Miete p. a.">53.436 €</td><td class="n" data-l="Rendite">4,34 %</td><td class="n" data-l="Ziel 2029">4,50 %</td></tr>
+              <tr><td class="nr">6</td><td><a href="#objekt-6">Am Wasserturm 11 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">6</td><td class="n" data-l="Kaufpreis">870.000 €</td><td class="n" data-l="Miete p. a.">38.580 €</td><td class="n" data-l="Rendite">4,43 %</td><td class="n" data-l="Ziel 2029">4,66 %</td></tr>
+              <tr><td class="nr">7</td><td><a href="#objekt-7">Bachstraße 124 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">2 <small>Haus + Einliegerwhg.</small></td><td class="n" data-l="Kaufpreis">1.250.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td><td class="n" data-l="Ziel 2029"><span class="na">—</span></td></tr>
+              <tr><td class="nr">8</td><td><a href="#objekt-8">Bachstraße 126 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">– <small>Büro, 2 Einheiten</small></td><td class="n" data-l="Kaufpreis">950.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td><td class="n" data-l="Ziel 2029"><span class="na">—</span></td></tr>
+              <tr><td class="nr">9</td><td><a href="#objekt-9">Bachstraße 132 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">– <small>Planung ca. 5</small></td><td class="n" data-l="Kaufpreis">360.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td><td class="n" data-l="Ziel 2029"><span class="na">—</span></td></tr>
+              <tr><td class="nr">10</td><td><a href="#objekt-10">Friedrich-Rech-Straße 78 <span class="ort">Neuwied-Oberbieber</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">370.000 €</td><td class="n" data-l="Miete p. a.">16.500 €</td><td class="n" data-l="Rendite">4,46 %</td><td class="n" data-l="Ziel 2029">5,19 %</td></tr>
+              <tr><td class="nr">11</td><td><a href="#objekt-11">Hahnpark · Engersgaustraße 104 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">– <small>Planung 77 + Büro</small></td><td class="n" data-l="Kaufpreis">2.600.000 €</td><td class="n" data-l="Miete p. a."><span class="na">—</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td><td class="n" data-l="Ziel 2029"><span class="na">—</span></td></tr>
+              <tr><td class="nr">12</td><td><a href="#objekt-12">Hilgenpfad 28 <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">630.000 €</td><td class="n" data-l="Miete p. a.">26.160 €</td><td class="n" data-l="Rendite">4,15 %</td><td class="n" data-l="Ziel 2029">4,74 %</td></tr>
+              <tr><td class="nr">13</td><td><a href="#objekt-13">Hilgenpfad 28a <span class="ort">Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">700.000 €</td><td class="n" data-l="Miete p. a.">27.600 €</td><td class="n" data-l="Rendite">3,94 %</td><td class="n" data-l="Ziel 2029">4,39 %</td></tr>
+              <tr><td class="nr">14</td><td><a href="#objekt-14">Rheinhöhenstraße 37a <span class="ort">Neuwied-Irlich</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">520.000 €</td><td class="n" data-l="Miete p. a.">23.100 €</td><td class="n" data-l="Rendite">4,44 %</td><td class="n" data-l="Ziel 2029">4,85 %</td></tr>
+              <tr><td class="nr">15</td><td><a href="#objekt-15">Rheinstraße 11 <span class="ort">Vallendar</span></a></td><td class="we" data-l="Wohnungen">2</td><td class="n" data-l="Kaufpreis">500.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td><td class="n" data-l="Ziel 2029"><span class="na">—</span></td></tr>
+              <tr><td class="nr">16</td><td><a href="#objekt-16">Rheinstraße 51 <span class="ort">Höhr-Grenzhausen</span></a></td><td class="we" data-l="Wohnungen">5 <small>+ Lager</small></td><td class="n" data-l="Kaufpreis">680.000 €</td><td class="n" data-l="Miete p. a.">29.916 €</td><td class="n" data-l="Rendite">4,40 %</td><td class="n" data-l="Ziel 2029">4,48 %</td></tr>
+              <tr><td class="nr">17</td><td><a href="#objekt-17">Steinackerstraße 1 <span class="ort">Weitersburg</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">580.000 €</td><td class="n" data-l="Miete p. a.">27.900 €</td><td class="n" data-l="Rendite">4,81 %</td><td class="n" data-l="Ziel 2029">5,34 %</td></tr>
+              <tr><td class="nr">18</td><td><a href="#objekt-18">Weiser Straße 3 <span class="ort">Neuwied-Engers</span></a></td><td class="we" data-l="Wohnungen">3</td><td class="n" data-l="Kaufpreis">510.000 €</td><td class="n" data-l="Miete p. a.">22.680 €<sup>*</sup></td><td class="n" data-l="Rendite">4,45 %</td><td class="n" data-l="Ziel 2029">4,45 %</td></tr>
+              <tr><td class="nr">19</td><td><a href="#objekt-19">Weyerstraße 54a · WE 4 <span class="ort">Köln-Altstadt-Süd</span></a></td><td class="we" data-l="Wohnungen">1</td><td class="n" data-l="Kaufpreis">650.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td><td class="n" data-l="Ziel 2029"><span class="na">—</span></td></tr>
+              <tr><td class="nr">20</td><td><a href="#objekt-20">Weyerstraße 54a · WE 9 <span class="ort">Köln-Altstadt-Süd</span></a></td><td class="we" data-l="Wohnungen">1</td><td class="n" data-l="Kaufpreis">470.000 €</td><td class="n" data-l="Miete p. a."><span class="na">auf Anfrage</span></td><td class="n" data-l="Rendite"><span class="na">—</span></td><td class="n" data-l="Ziel 2029"><span class="na">—</span></td></tr>
+              <tr><td class="nr">21</td><td><a href="#objekt-21">Wilhelmstraße 63 <span class="ort">Neuwied-Innenstadt</span></a></td><td class="we" data-l="Wohnungen">4</td><td class="n" data-l="Kaufpreis">810.000 €</td><td class="n" data-l="Miete p. a.">35.460 €</td><td class="n" data-l="Rendite">4,38 %</td><td class="n" data-l="Ziel 2029">4,51 %</td></tr>
+              <tr class="sub"><th colspan="7">Paketangebote</th></tr>
+              <tr><td class="nr">22</td><td><a href="#objekt-22">Hilgenpfad 28 + 28a <span class="ort">Nr. 12 + 13 zusammen · Neuwied-Heimbach-Weis</span></a></td><td class="we" data-l="Wohnungen">6</td><td class="n" data-l="Kaufpreis">1.220.000 €</td><td class="n" data-l="Miete p. a.">53.760 €</td><td class="n" data-l="Rendite">4,41 %</td><td class="n" data-l="Ziel 2029">4,97 %</td></tr>
+              <tr><td class="nr">23</td><td><a href="#objekt-23">Weyerstraße 54a · WE 4 + WE 9 <span class="ort">Nr. 19 + 20 zusammen · Köln-Altstadt-Süd</span></a></td><td class="we" data-l="Wohnungen">2</td><td class="n" data-l="Kaufpreis">1.020.000 €</td><td class="n" data-l="Miete p. a.">23.400 €</td><td class="n" data-l="Rendite">2,29 %</td><td class="n" data-l="Ziel 2029">2,36 %</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="ov-note">Bruttorendite = Jahresnettokaltmiete im Verhältnis zum Kaufpreis. Bei „auf Anfrage“ nennen wir Miet- bzw. Pachtdaten nur auf Nachfrage. Beim Hahnpark handelt es sich um Bauland ohne Mieteinnahmen. * Weiser Straße 3: Sollmiete laut Mietverträgen. Alle Angaben ohne Gewähr.</p>
+        <p class="ov-note">Bruttorendite = Jahresnettokaltmiete im Verhältnis zum Kaufpreis. Zielrendite 2029 = Bruttorendite auf Basis der Nettokaltmiete, die Ende 2029 nach den bereits vertraglich vereinbarten Staffelmieten gilt (Niederbieber einschließlich der vereinbarten Erhöhung nach §&nbsp;558 BGB) – ohne weitere Mieterhöhungen, Indexanpassungen, Neuvermietungen oder Ausbauten; bei Objekten ohne Staffel entspricht sie der heutigen Rendite. Bei „auf Anfrage“ nennen wir Miet- bzw. Pachtdaten nur auf Nachfrage. Beim Hahnpark handelt es sich um Bauland ohne Mieteinnahmen. * Weiser Straße 3: Sollmiete laut Mietverträgen. Alle Angaben ohne Gewähr.</p>
       </div>
       <!-- uebersicht:end -->
       <div class="offers">
@@ -527,6 +529,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>1.500.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>62.100 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,14 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,70 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis (Wohngebäudeteil), Endenergiebedarf 149,2 kWh/(m²·a), Heizöl (Stand vor Umstellung auf Wärmepumpe 2026), Baujahr 1962, Effizienzklasse&nbsp;E</p>
             <a class="btn primary" href="/expose/expose-alleestrasse-21-neuwied.pdf" download>
@@ -556,6 +559,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>795.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>30.804 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>3,87 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,07 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis, Endenergiebedarf 215,0 kWh/(m²·a), Erdgas, Baujahr 1900, Effizienzklasse&nbsp;G</p>
             <a class="btn primary" href="/expose/expose-alte-schlossstrasse-7-neuwied.pdf" download>
@@ -585,6 +589,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>675.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>27.000 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,00 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,21 %</dd></div>
             </dl>
             <p class="energy">Energieausweis in Erstellung, wird spätestens zur Besichtigung vorgelegt</p>
             <a class="btn primary" href="/expose/expose-am-alten-rathaus-10-neuwied.pdf" download>
@@ -614,6 +619,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>1.550.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>71.860 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,64 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,98 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis, Endenergiebedarf 339,9 kWh/(m²·a), Erdgas, Baujahr 1911, Effizienzklasse&nbsp;H</p>
             <a class="btn primary" href="/expose/expose-wohnensemble-niederbieber-neuwied.pdf" download>
@@ -642,6 +648,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>1.230.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>53.436 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,34 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,50 %</dd></div>
             </dl>
             <p class="energy">Energieverbrauchsausweis, Endenergieverbrauch 98,3 kWh/(m²·a), Erdgas, Baujahr laut Ausweis 1974, Effizienzklasse&nbsp;C</p>
             <a class="btn primary" href="/expose/expose-am-schlossgarten-2-neuwied.pdf" download>
@@ -671,6 +678,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>870.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>38.580 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,43 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,66 %</dd></div>
             </dl>
             <p class="energy">Energieverbrauchsausweis, Endenergieverbrauch 103,4 kWh/(m²·a), Erdgas, Baujahr 1977, Effizienzklasse&nbsp;D</p>
             <a class="btn primary" href="/expose/expose-am-wasserturm-11-neuwied.pdf" download>
@@ -787,6 +795,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>370.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>16.500 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,46 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>5,19 %</dd></div>
             </dl>
             <p class="energy">Energieverbrauchsausweis, Endenergieverbrauch 101,4 kWh/(m²·a), Erdgas, Baujahr 1980, Effizienzklasse&nbsp;D</p>
             <a class="btn primary" href="/expose/expose-friedrich-rech-strasse-78-neuwied.pdf" download>
@@ -844,6 +853,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>630.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>26.160 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,15 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,74 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis, Endenergiebedarf 184,2 kWh/(m²·a), Erdgas, Baujahr 1973, Effizienzklasse&nbsp;F</p>
             <a class="btn primary" href="/expose/expose-hilgenpfad-28-neuwied.pdf" download>
@@ -870,8 +880,9 @@ html.lb-open { overflow: hidden; }
             </ul>
             <dl class="figures">
               <div class="price"><dt>Kaufpreis</dt><dd>700.000 €</dd></div>
-              <div><dt>Jahresnettokaltmiete</dt><dd>27.000 €</dd></div>
-              <div><dt>Bruttorendite</dt><dd>3,86 %</dd></div>
+              <div><dt>Jahresnettokaltmiete</dt><dd>27.600 €</dd></div>
+              <div><dt>Bruttorendite</dt><dd>3,94 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,39 %</dd></div>
             </dl>
             <p class="energy">Energieverbrauchsausweis, Endenergieverbrauch 54,1 kWh/(m²·a), Strom (Wärmepumpe), Baujahr 1997, Effizienzklasse&nbsp;B</p>
             <a class="btn primary" href="/expose/expose-hilgenpfad-28a-neuwied.pdf" download>
@@ -901,6 +912,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>520.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>23.100 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,44 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,85 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis, Endenergiebedarf 279,0 kWh/(m²·a), Erdgas, Baujahr 1967, Effizienzklasse&nbsp;H</p>
             <a class="btn primary" href="/expose/expose-rheinhoehenstrasse-37a-neuwied.pdf" download>
@@ -959,6 +971,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>680.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>29.916 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,40 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,48 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis, Endenergiebedarf 269,8 kWh/(m²·a), Erdgas, Baujahr 1950, Effizienzklasse&nbsp;H</p>
             <a class="btn primary" href="/expose/expose-rheinstrasse-51-hoehr-grenzhausen.pdf" download>
@@ -988,6 +1001,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>580.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>27.900 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,81 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>5,34 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis, Endenergiebedarf 306,7 kWh/(m²·a), Erdgas, Solarthermie, Baujahr 1910 (Anbau 2001), Effizienzklasse&nbsp;H</p>
             <a class="btn primary" href="/expose/expose-steinackerstrasse-1-weitersburg.pdf" download>
@@ -1017,6 +1031,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>510.000 €</dd></div>
               <div><dt>Jahresmiete (Soll)</dt><dd>22.680 €</dd></div>
               <div><dt>Bruttorendite (Soll)</dt><dd>4,45 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>ohne Staffel (Soll)</span></dt><dd>4,45 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis, Endenergiebedarf 269,6 kWh/(m²·a), Erdgas, Baujahr 1907, Effizienzklasse&nbsp;H</p>
             <a class="btn primary" href="/expose/expose-weiser-strasse-3-neuwied.pdf" download>
@@ -1104,6 +1119,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Kaufpreis</dt><dd>810.000 €</dd></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>35.460 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>4,38 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,51 %</dd></div>
             </dl>
             <p class="energy">Energiebedarfsausweis, Endenergiebedarf 229,8 kWh/(m²·a), Erdgas, Baujahr lt. Ausweis 1901, Effizienzklasse&nbsp;G</p>
             <a class="btn primary" href="/expose/expose-wilhelmstrasse-63-neuwied.pdf" download>
@@ -1132,8 +1148,9 @@ html.lb-open { overflow: hidden; }
             </ul>
             <dl class="figures">
               <div class="price"><dt>Paketpreis</dt><dd>1.220.000 €</dd><span class="was">statt 1.330.000 € beim Einzelkauf beider Häuser</span></div>
-              <div><dt>Jahresnettokaltmiete</dt><dd>53.160 €</dd></div>
-              <div><dt>Bruttorendite</dt><dd>4,36 %</dd></div>
+              <div><dt>Jahresnettokaltmiete</dt><dd>53.760 €</dd></div>
+              <div><dt>Bruttorendite</dt><dd>4,41 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>4,97 %</dd></div>
             </dl>
             <p class="energy">Hilgenpfad 28: Energiebedarfsausweis, Endenergiebedarf 184,2 kWh/(m²·a), Erdgas, Baujahr 1973, Effizienzklasse&nbsp;F. Hilgenpfad 28a: Energieverbrauchsausweis, Endenergieverbrauch 54,1 kWh/(m²·a), Strom (Wärmepumpe), Baujahr 1997, Effizienzklasse&nbsp;B</p>
             <div class="btns">
@@ -1170,6 +1187,7 @@ html.lb-open { overflow: hidden; }
               <div class="price"><dt>Paketpreis</dt><dd>1.020.000 €</dd><span class="was">statt 1.120.000 € beim Einzelkauf beider Wohnungen</span></div>
               <div><dt>Jahresnettokaltmiete</dt><dd>23.400 €</dd></div>
               <div><dt>Bruttorendite</dt><dd>2,29 %</dd></div>
+              <div class="target"><dt>Zielrendite 2029 <span>vereinbarte Staffeln</span></dt><dd>2,36 %</dd></div>
             </dl>
             <p class="energy">Energieverbrauchsausweis, Endenergieverbrauch 137 kWh/(m²·a), Fernwärme, Baujahr 1997, Effizienzklasse&nbsp;E</p>
             <div class="btns">
